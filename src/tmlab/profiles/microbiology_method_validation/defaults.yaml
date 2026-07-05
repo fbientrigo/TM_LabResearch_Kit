@@ -1,0 +1,10 @@
+# Defaults for the microbiology_method_validation profile (thin stub).
+# Qualitative method comparison (reference vs candidate), e.g. Campylobacter/Campyair.
+analytes:
+  - name: detection
+    unit: AU              # qualitative encoded as 1.0/0.0 in `value`
+    valid_range: [0, 1]
+plots:
+  - agreement_2x2
+extensions:
+  pathogen_note: "pathogen_data flag should be true for real projects"

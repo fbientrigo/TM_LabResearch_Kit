@@ -1,0 +1,11 @@
+# Defaults for the biochemical_assay profile. project.yaml overrides these.
+analytes:
+  - name: glucose
+    unit: mg/dL
+    valid_range: [10, 800]
+  - name: albumin
+    unit: g/dL
+    valid_range: [0.5, 8]
+plots:
+  - calibration_glucose      # abs vs concentration with linear fit
+  - precision_summary        # CV% per analyte

@@ -1,0 +1,10 @@
+# Defaults for the aquaculture_biomarkers profile (thin stub).
+# Biochemical biomarkers in non-human samples, e.g. trout aquaculture.
+analytes:
+  - name: cortisol
+    unit: ng/mL
+    valid_range: [0, 500]
+plots:
+  - biomarker_by_group
+extensions:
+  note: "set animal_data true for real projects; enables species/tissue fields"
