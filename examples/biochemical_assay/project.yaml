@@ -1,0 +1,68 @@
+# project.yaml — the only file most collaborators need to touch.
+# Everything project-specific lives here; the code stays generic.
+
+project:
+  name: "tm-lab-research-starter demo"     # human title
+  short_id: "demo"                          # used in filenames; no spaces
+  description: >-
+    Placeholder biochemical assay validation project, running on synthetic
+    data until a sponsor and real project are chosen.
+  sponsor: "TBD"                            # placeholder; fill when known
+  version: "0.1.0"
+
+# One of: biochemical_assay | qpcr_validation |
+#         microbiology_method_validation | aquaculture_biomarkers
+profile: "biochemical_assay"
+
+sample_type: "synthetic_serum"             # free label; see metadata/codelists.yaml
+
+# --- data governance flags (all default to the safe value) ---
+data_flags:
+  human_data: false     # MUST stay false in this starter. The pipeline hard-fails
+                        # if true, to prevent scope creep into clinical/PII territory.
+  animal_data: false    # true for aquaculture etc.; enables species/tissue fields.
+  pathogen_data: false  # true for microbiology; documentation reminder only.
+
+analysis:
+  seed: 12345           # makes synthetic data and any randomized step reproducible
+
+# --- analytes: THE science knob. Defines what 'value'/'unit' mean. ---
+# The chosen profile ships sensible defaults in profiles/<name>/defaults.yaml;
+# anything set here overrides them.
+analytes:
+  - name: "glucose"
+    unit: "mg/dL"
+    valid_range: [10, 800]    # values outside -> validation warning (not fatal)
+  - name: "albumin"
+    unit: "g/dL"
+    valid_range: [0.5, 8]
+
+qc:
+  controls:
+    - control_name: "L1"
+      analyte: "glucose"
+      expected_mean: 100.0
+      expected_sd: 4.0
+    - control_name: "L2"
+      analyte: "glucose"
+      expected_mean: 300.0
+      expected_sd: 9.0
+  warn_k: 2.0           # warn when |z| > warn_k  (Levey-Jennings 2SD)
+  reject_k: 3.0         # reject when |z| > reject_k (3SD)
+
+report:
+  title: "Method validation report (synthetic)"
+  author: "Fabian Trigo, Beatriz Mena"
+  include_sections:
+    - research_question
+    - dataset_summary
+    - validation_summary
+    - qc_summary
+    - exclusions
+    - results
+    - figures
+    - limitations
+    - next_experiment
+
+# --- free extension space; ignored by core, read by profiles ---
+extensions: {}

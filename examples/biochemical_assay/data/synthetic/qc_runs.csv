@@ -1,0 +1,9 @@
+qc_id,run_id,control_name,analyte,value,unit,control_lot_id,expected_mean,expected_sd,replicate
+Q1,R1,L1,glucose,101.0,mg/dL,,,,
+Q2,R1,L2,glucose,298.0,mg/dL,,,,
+Q3,R2,L1,glucose,99.0,mg/dL,,,,
+Q4,R2,L2,glucose,305.0,mg/dL,,,,
+Q5,R3,L1,glucose,108.6,mg/dL,,,,
+Q6,R3,L2,glucose,301.0,mg/dL,,,,
+Q7,R4,L1,glucose,100.5,mg/dL,,,,
+Q8,R4,L2,glucose,328.5,mg/dL,,,,
