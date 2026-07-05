@@ -1,0 +1,4 @@
+exclusion_id,target_table,target_id,reason_code,excluded_by,excluded_date,notes
+X1,measurements,M0025,below_lod,OP1,2026-03-03,glucose below LoD
+X2,samples,S0006,contamination,OP2,2026-03-05,visible turbidity
+X3,runs,R4,qc_reject,OP2,2026-03-09,L2 control exceeded 3SD

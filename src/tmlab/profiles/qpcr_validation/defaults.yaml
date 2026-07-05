@@ -1,0 +1,13 @@
+# Defaults for the qpcr_validation profile. project.yaml overrides these.
+analytes:
+  - name: target1
+    unit: Ct
+    valid_range: [0, 45]
+plots:
+  - standard_curve        # Ct vs log10(copies) with efficiency
+  - ct_replicate_spread
+extensions:
+  efficiency_min: 90.0    # percent
+  efficiency_max: 110.0
+  ntc_ct_threshold: 38.0  # NTC with Ct below this counts as amplification (fail)
+  replicate_dct_max: 0.5  # max acceptable within-triplicate Ct spread

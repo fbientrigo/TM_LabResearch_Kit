@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "n_errors": 0,
+  "n_warnings": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "table": "measurements",
+      "column": null,
+      "rule": "duplicate_composite",
+      "message": "2 row(s) share a duplicate key ('sample_id', 'run_id', 'analyte', 'replicate').",
+      "ids": []
+    },
+    {
+      "level": "warning",
+      "table": "measurements",
+      "column": "unit",
+      "rule": "unit_error",
+      "message": "M0026: analyte 'albumin' has unit 'g/L', expected 'g/dL'.",
+      "ids": [
+        "M0026"
+      ]
+    },
+    {
+      "level": "warning",
+      "table": "measurements",
+      "column": "value",
+      "rule": "out_of_range",
+      "message": "M0026: albumin=42.0 outside [0.5, 8].",
+      "ids": [
+        "M0026"
+      ]
+    }
+  ],
+  "row_counts": {
+    "instruments": 1,
+    "reagent_lots": 2,
+    "samples": 6,
+    "runs": 4,
+    "measurements": 27,
+    "qc_runs": 8,
+    "exclusions": 3
+  }
+}

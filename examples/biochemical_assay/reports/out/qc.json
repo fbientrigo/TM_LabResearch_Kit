@@ -1,0 +1,144 @@
+{
+  "warn_k": 2.0,
+  "reject_k": 3.0,
+  "findings": [
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q1",
+      "level": "ok",
+      "message": "L1/glucose z=+0.25 (ok)",
+      "detail": {
+        "run_id": "R1",
+        "control_name": "L1",
+        "analyte": "glucose",
+        "value": 101.0,
+        "mean": 100.0,
+        "sd": 4.0,
+        "z": 0.25
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q2",
+      "level": "ok",
+      "message": "L2/glucose z=-0.22 (ok)",
+      "detail": {
+        "run_id": "R1",
+        "control_name": "L2",
+        "analyte": "glucose",
+        "value": 298.0,
+        "mean": 300.0,
+        "sd": 9.0,
+        "z": -0.2222222222222222
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q3",
+      "level": "ok",
+      "message": "L1/glucose z=-0.25 (ok)",
+      "detail": {
+        "run_id": "R2",
+        "control_name": "L1",
+        "analyte": "glucose",
+        "value": 99.0,
+        "mean": 100.0,
+        "sd": 4.0,
+        "z": -0.25
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q4",
+      "level": "ok",
+      "message": "L2/glucose z=+0.56 (ok)",
+      "detail": {
+        "run_id": "R2",
+        "control_name": "L2",
+        "analyte": "glucose",
+        "value": 305.0,
+        "mean": 300.0,
+        "sd": 9.0,
+        "z": 0.5555555555555556
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q5",
+      "level": "warn",
+      "message": "L1/glucose z=+2.15 (warn)",
+      "detail": {
+        "run_id": "R3",
+        "control_name": "L1",
+        "analyte": "glucose",
+        "value": 108.6,
+        "mean": 100.0,
+        "sd": 4.0,
+        "z": 2.1499999999999986
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q6",
+      "level": "ok",
+      "message": "L2/glucose z=+0.11 (ok)",
+      "detail": {
+        "run_id": "R3",
+        "control_name": "L2",
+        "analyte": "glucose",
+        "value": 301.0,
+        "mean": 300.0,
+        "sd": 9.0,
+        "z": 0.1111111111111111
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q7",
+      "level": "ok",
+      "message": "L1/glucose z=+0.12 (ok)",
+      "detail": {
+        "run_id": "R4",
+        "control_name": "L1",
+        "analyte": "glucose",
+        "value": 100.5,
+        "mean": 100.0,
+        "sd": 4.0,
+        "z": 0.125
+      }
+    },
+    {
+      "rule": "levey_jennings",
+      "scope": "control",
+      "target_id": "Q8",
+      "level": "reject",
+      "message": "L2/glucose z=+3.17 (reject)",
+      "detail": {
+        "run_id": "R4",
+        "control_name": "L2",
+        "analyte": "glucose",
+        "value": 328.5,
+        "mean": 300.0,
+        "sd": 9.0,
+        "z": 3.1666666666666665
+      }
+    }
+  ],
+  "run_verdicts": {
+    "R3": "warn",
+    "R4": "reject"
+  },
+  "rejected_runs": [
+    "R4"
+  ],
+  "n_findings": 8,
+  "n_reject": 1,
+  "n_warn": 1
+}

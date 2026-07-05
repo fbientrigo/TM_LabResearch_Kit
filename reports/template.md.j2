@@ -1,0 +1,101 @@
+# {{ report.title }}
+
+**Project:** {{ config.name }} ({{ config.short_id }})
+**Sponsor:** {{ config.sponsor }}
+**Profile:** {{ config.profile }}
+**Author:** {{ report.author }}
+**Generated:** {{ generated }}
+{% if config.human_data == false %}
+> Data governance: human_data=false, animal_data={{ config.animal_data }}, pathogen_data={{ config.pathogen_data }}.
+{% endif %}
+
+{% if "research_question" in sections %}
+## Research question
+
+{{ config.description }}
+{% endif %}
+
+{% if "dataset_summary" in sections %}
+## Dataset summary
+
+| table | rows |
+|---|---|
+{% for name, n in row_counts.items() %}| {{ name }} | {{ n }} |
+{% endfor %}
+
+Analytes: {{ analyte_names | join(", ") }}.
+{% endif %}
+
+{% if "validation_summary" in sections %}
+## Validation summary
+
+- Status: **{{ "PASS" if validation.ok else "FAIL" }}**
+- Errors: {{ validation.n_errors }}
+- Warnings: {{ validation.n_warnings }}
+
+{% if validation.warnings %}
+Warnings:
+{% for w in validation.warnings %}- `{{ w.rule }}` ({{ w.table }}): {{ w.message }}
+{% endfor %}
+{% endif %}
+{% if validation.errors %}
+Errors:
+{% for e in validation.errors %}- `{{ e.rule }}` ({{ e.table }}): {{ e.message }}
+{% endfor %}
+{% endif %}
+{% endif %}
+
+{% if "qc_summary" in sections %}
+## QC summary
+
+- Findings: {{ qc.n_findings }} (reject: {{ qc.n_reject }}, warn: {{ qc.n_warn }})
+- Rejected runs: {{ qc.rejected_runs | join(", ") if qc.rejected_runs else "none" }}
+
+| control finding | level | message |
+|---|---|---|
+{% for f in qc.findings %}| {{ f.target_id }} | {{ f.level }} | {{ f.message }} |
+{% endfor %}
+{% endif %}
+
+{% if "exclusions" in sections %}
+## Exclusions
+
+{% if exclusions %}
+| id | table | target | reason | by | date |
+|---|---|---|---|---|---|
+{% for x in exclusions %}| {{ x.exclusion_id }} | {{ x.target_table }} | {{ x.target_id }} | {{ x.reason_code }} | {{ x.excluded_by }} | {{ x.excluded_date }} |
+{% endfor %}
+{% else %}
+No exclusions recorded.
+{% endif %}
+{% endif %}
+
+{% if "results" in sections %}
+## Main results
+
+```json
+{{ results.summary | tojson(indent=2) }}
+```
+{% endif %}
+
+{% if "figures" in sections %}
+## Figures
+
+{% for fig in figures %}![{{ fig }}]({{ fig }})
+
+{% endfor %}
+{% if not figures %}No figures generated.{% endif %}
+{% endif %}
+
+{% if "limitations" in sections %}
+## Limitations
+
+- {{ "Results generated on SYNTHETIC data; no real samples yet." if synthetic else "Real data run." }}
+- QC is a lightweight Levey-Jennings layer, not an accredited/regulatory QC system.
+{% endif %}
+
+{% if "next_experiment" in sections %}
+## Next experiment
+
+_State the next experimental step here. (Profile hint: {{ next_hint }})_
+{% endif %}

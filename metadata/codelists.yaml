@@ -1,0 +1,47 @@
+# Small controlled vocabularies. Kept deliberately tiny — this is NOT an ontology.
+# Extend as needed per project; the validator checks membership where noted.
+
+sample_type:
+  - synthetic_serum
+  - serum
+  - plasma
+  - water
+  - culture
+  - tissue_homogenate
+
+matrix:
+  - serum
+  - plasma
+  - water
+  - culture
+  - tissue
+
+# Units are validated per-analyte against project.yaml (analytes[].unit),
+# so this list is just the universe of recognized unit strings.
+unit:
+  - mg/dL
+  - g/dL
+  - g/L
+  - mmol/L
+  - ng/mL
+  - CFU/mL
+  - copies/uL
+  - Ct
+  - AU          # absorbance / arbitrary units
+
+exclusion_reason:
+  - qc_reject
+  - unit_error
+  - contamination
+  - operator_error
+  - below_lod
+  - above_range
+  - instrument_fault
+  - duplicate
+
+instrument_type:
+  - spectrophotometer
+  - thermocycler
+  - incubator
+  - microplate_reader
+  - balance

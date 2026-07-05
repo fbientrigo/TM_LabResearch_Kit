@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "n_measurements_active": 18,
+    "analytes": {
+      "glucose": {
+        "n": 9,
+        "mean": 112.9,
+        "sd": 24.874,
+        "cv_percent": 22.03
+      },
+      "albumin": {
+        "n": 9,
+        "mean": 8.124,
+        "sd": 12.714,
+        "cv_percent": 156.48
+      }
+    }
+  },
+  "figures": [
+    "reports/out/figures/calibration_glucose.png"
+  ],
+  "tables": {}
+}

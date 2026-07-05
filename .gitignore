@@ -1,0 +1,22 @@
+# Real data must never be committed.
+data/real/**
+!data/real/.gitkeep
+
+# Generated report artifacts.
+reports/out/**
+!reports/out/.gitkeep
+
+# Parquet is a derived mirror of the canonical CSVs; keep git text-only/diffable.
+# read_table() falls back to CSV when no .parquet is present.
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/

@@ -1,0 +1,7 @@
+sample_id,sample_type,collected_date,source_label,matrix,species,tissue,storage_temp_c,notes
+S0001,synthetic_serum,,batchB,serum,,,-20.0,
+S0002,synthetic_serum,,batchA,serum,,,-20.0,
+S0003,synthetic_serum,,batchB,serum,,,-20.0,
+S0004,synthetic_serum,,batchA,serum,,,-20.0,
+S0005,synthetic_serum,,batchB,serum,,,-20.0,
+S0006,synthetic_serum,,batchA,serum,,,-20.0,

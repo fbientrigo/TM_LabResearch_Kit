@@ -1,0 +1,5 @@
+run_id,run_date,instrument_id,operator_code,profile,reagent_lot_id,batch_label,temperature_c,notes
+R1,2026-03-01,INS1,OP1,biochemical_assay,LOT-A,b1,22.0,
+R2,2026-03-02,INS1,OP1,biochemical_assay,LOT-A,b2,22.0,
+R3,2026-03-08,INS1,OP2,biochemical_assay,LOT-B,b3,23.0,new lot
+R4,2026-03-09,INS1,OP2,biochemical_assay,LOT-B,b4,23.0,
